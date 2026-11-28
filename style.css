@@ -1,0 +1,262 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #0c0d0f;
+    color: #e8e4dc;
+    font-family: 'Roboto', sans-serif;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.subtitle {
+    color: #a83232;
+    letter-spacing: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+h1, h2, button {
+    font-family: 'Oswald', sans-serif;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 60px);
+    letter-spacing: 4px;
+    margin: 10px 0;
+}
+
+header p {
+    color: #777;
+    font-size: 14px;
+}
+
+.roulette-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.wheel-container {
+    width: min(440px, 85vw);
+    aspect-ratio: 1;
+    position: relative;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 20px #000);
+}
+
+.pointer {
+    position: absolute;
+    top: -9px;
+    z-index: 2;
+    color: #d8b46b;
+    font-size: 35px;
+    text-shadow: 0 2px 5px #000;
+}
+
+.center {
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #17191c;
+    border: 4px solid #d8b46b;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#spinButton, #addEvent {
+    margin-top: 30px;
+    padding: 15px 40px;
+    background: #a83232;
+    color: white;
+    font-size: 18px;
+    letter-spacing: 2px;
+    border-radius: 4px;
+}
+
+#spinButton:hover, #addEvent:hover {
+    background: #c44646;
+    transform: translateY(-2px);
+}
+
+#spinButton:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#status {
+    color: #777;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.result, .custom-event, .history {
+    background: #15171a;
+    border: 1px solid #292c30;
+    border-radius: 8px;
+    padding: 25px;
+    margin-top: 35px;
+}
+
+.result {
+    text-align: center;
+    border-top: 3px solid #a83232;
+}
+
+.result > span:first-child {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #a83232;
+}
+
+.result h2 {
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.result p {
+    color: #aaa;
+    line-height: 1.6;
+}
+
+#resultCategory {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 5px 12px;
+    background: #292c30;
+    color: #d8b46b;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.custom-event h2, .history h2 {
+    margin-bottom: 18px;
+}
+
+input, textarea, select {
+    display: block;
+    width: 100%;
+    background: #0c0d0f;
+    border: 1px solid #303238;
+    border-radius: 4px;
+    color: #eee;
+    padding: 13px;
+    margin-top: 10px;
+    font-family: 'Roboto', sans-serif;
+    outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #a83232;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+#addEvent {
+    width: 100%;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#clearHistory, #resetEvents {
+    background: transparent;
+    color: #a83232;
+    font-size: 13px;
+    padding: 5px;
+}
+
+.history-item {
+    border-top: 1px solid #292c30;
+    padding: 15px 0;
+}
+
+.history-item strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.history-item p {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.history-item small {
+    color: #d8b46b;
+    font-size: 10px;
+}
+
+.empty {
+    color: #666;
+    font-size: 13px;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+    color: #666;
+    font-size: 11px;
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 25px 12px;
+    }
+
+    .result, .custom-event, .history {
+        padding: 18px;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: center;
+    }
+}
